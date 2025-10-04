@@ -1,0 +1,392 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+:root {
+    --bg: #0b0f16;
+    --surface: #111826;
+    --card: #131b2b;
+    --text: #e6edf6;
+    --muted: #9fb0c6;
+    --primary: #7c5cff;
+    --primary-600: #6a49ff;
+    --accent: #00d4ff;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+/* Light theme tokens */
+[data-theme="light"] {
+    --bg: #e8eaed;
+    --surface: #ffffff;
+    --card: #b03030;
+    --text: #455b81;
+    --muted: #506072;
+    --primary: #6a49ff;
+    --primary-600: #5a3af5;
+    --accent: #0aa7cf;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+}
+
+
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    color: var(--text);
+    background: radial-gradient(1200px 800px at 80% -10%, rgba(124, 92, 255, 0.25), transparent 60%),
+        radial-gradient(900px 600px at -10% 20%, rgba(0, 212, 255, 0.18), transparent 55%),
+        var(--bg);
+}
+
+[data-theme="light"] body {
+    background: radial-gradient(1200px 800px at 80% -10%, rgba(106, 73, 255, 0.12), transparent 60%),
+        radial-gradient(900px 600px at -10% 20%, rgba(10, 167, 207, 0.12), transparent 55%),
+        var(--bg);
+}
+
+.heading-font {
+    font-family: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fade-in-up {
+    animation: fade-in-up 700ms ease-out both;
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.shine {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine::after {
+    content: "";
+    position: absolute;
+    inset: -150% -60%;
+    background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.25) 50%, transparent 100%);
+    transform: rotate(20deg);
+    animation: shine 3.2s ease-in-out infinite;
+}
+
+@keyframes shine {
+    0% {
+        transform: translateX(-50%) rotate(20deg);
+    }
+
+    60% {
+        transform: translateX(60%) rotate(20deg);
+    }
+
+    100% {
+        transform: translateX(60%) rotate(20deg);
+    }
+}
+
+.container-px {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+@media (min-width: 768px) {
+    .container-px {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+.page-transition {
+    animation: page-fade 420ms ease-out both;
+}
+
+@keyframes page-fade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Premium landing micro-animations */
+.hover-lift {
+    transition: transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(124, 92, 255, 0.18);
+}
+
+.float-slow {
+    animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.reveal {
+    animation: fade-in-up 700ms ease-out both;
+}
+
+.reveal-delay-1 {
+    animation-delay: 120ms;
+}
+
+.reveal-delay-2 {
+    animation-delay: 240ms;
+}
+
+.reveal-delay-3 {
+    animation-delay: 360ms;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #0b0f16;
+    font-weight: 600;
+    border-radius: 9999px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    transition: transform 150ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px rgba(124, 92, 255, 0.35);
+    opacity: 0.95;
+}
+
+/* Light theme buttons */
+[data-theme="light"] .btn-primary {
+    color: #ffffff;
+    background: linear-gradient(90deg, var(--primary-600), var(--accent));
+    box-shadow: 0 8px 20px rgba(106, 73, 255, 0.25);
+}
+
+[data-theme="light"] .btn-primary:hover {
+    box-shadow: 0 12px 28px rgba(106, 73, 255, 0.35);
+    opacity: 0.98;
+}
+
+.card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1rem;
+}
+
+/* Light theme card styling */
+[data-theme="light"] .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.75));
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 6px 18px rgba(10, 24, 40, 0.08);
+}
+
+/* Light theme glass refinement */
+[data-theme="light"] .glass {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Responsive buttons */
+@media (max-width: 768px) {
+    .btn-primary {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .btn-primary {
+        padding: 0.5rem 0.875rem;
+        font-size: 0.85rem;
+    }
+
+    .nav-link {
+        font-size: 0.85rem;
+    }
+}
+
+/* Mobile menu icon scaling */
+@media (max-width: 400px) {
+    .mobile-menu-button svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Navbar underline effect */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    height: 2px;
+    width: 0;
+    background: var(--accent);
+    transition: width 220ms ease;
+}
+
+.nav-link:hover::after,
+.nav-link-active::after {
+    width: 100%;
+}
+
+/* Mobile dropdown animation */
+.slide-down {
+    animation: slide-down 240ms ease-out both;
+}
+
+@keyframes slide-down {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Premium nav link variant */
+.nav-link-premium {
+    padding-bottom: 4px;
+}
+
+.nav-link-premium::after {
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    height: 2px;
+    bottom: -6px;
+}
+
+.nav-link-premium-active {
+    color: var(--text);
+}
+
+/* Enhanced glass for menus/buttons */
+.glass-enhanced {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+[data-theme="light"] .glass-enhanced {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.65));
+    border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Loans dropdown card + items */
+.dropdown-card {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] .dropdown-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 18px 40px rgba(10, 24, 40, 0.10);
+}
+
+.dropdown-item {
+    border-radius: 12px;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+}
+
+.dropdown-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0px;
+    background: linear-gradient(180deg, var(--accent), var(--primary));
+    opacity: 0.9;
+    transition: width 180ms ease;
+}
+
+.dropdown-item:hover::before {
+    width: 4px;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="light"] .dropdown-item:hover {
+    background: rgba(10, 24, 40, 0.06);
+}
+
+.dropdown-item-icon {
+    color: var(--accent);
+}
+
+[data-theme="light"] .dropdown-item-icon {
+    color: var(--primary-600);
+}
+
+/* Subtle glow for CTA buttons */
+.btn-glow {
+    box-shadow: 0 10px 28px rgba(124, 92, 255, 0.28);
+}
+
+[data-theme="light"] .btn-glow {
+    box-shadow: 0 10px 28px rgba(106, 73, 255, 0.25);
+}
+
+/* Slide-down animation variant */
+.slide-down-animated {
+    animation: slide-down 260ms ease-out both;
+}
